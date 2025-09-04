@@ -822,7 +822,11 @@ func (cfg *Config) genComplexTypeMethods(t *xsd.ComplexType, overrides []fieldOv
 			// overlay.{{.FieldName}} = {{.DefaultValue}}
 			{{end -}}
 			{{end}}
-
+			
+			var emptyStart xml.StartElement
+			if reflect.DeepEqual(start, emptyStart) {
+				return d.DecodeElement(&overlay, nil)
+			}
 			return d.DecodeElement(&overlay, &start)
 		`, data).Decl()
 	if err != nil {

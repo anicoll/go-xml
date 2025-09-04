@@ -287,6 +287,7 @@ func ExampleUseFieldNames() {
 	// import (
 	// 	"bytes"
 	// 	"encoding/xml"
+	// 	"reflect"
 	// 	"time"
 	// )
 	//
@@ -314,6 +315,10 @@ func ExampleUseFieldNames() {
 	// 	}
 	// 	overlay.T = (*T)(t)
 	// 	overlay.Published = (*xsdDate)(&overlay.T.Published)
+	// 	var emptyStart xml.StartElement
+	// 	if reflect.DeepEqual(start, emptyStart) {
+	// 		return d.DecodeElement(&overlay, nil)
+	// 	}
 	// 	return d.DecodeElement(&overlay, &start)
 	// }
 	//
